@@ -54,8 +54,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .display > span { display: block; }
 .seal { display: inline !important; }
 .hero-text { grid-area: text; margin-top: clamp(32px, 4vw, 48px); max-width: 32em; min-width: 0; }
-.hero h1 { font-size: 21px; line-height: 1.8; text-wrap: balance; }
-.hero h1 .ph { display: inline-block; }
+.hero .hero-q { font-size: 21px; font-weight: 600; line-height: 1.8; text-wrap: balance; }
+.hero .hero-q .ph { display: inline-block; }
 .hero .slogan { font-size: 26px; font-weight: 600; line-height: 1.5; margin: 20px 0 0; }
 .hero .lead { color: var(--ink-soft); margin-top: 16px; }
 .btn { display: inline-block; margin-top: 32px; text-decoration: none; background: var(--btn-bg); color: var(--btn-fg); font-size: 18px; font-weight: 600; line-height: 1.5; padding: 16px 28px; transition: background-color .2s ease-out; }
@@ -453,6 +453,9 @@ p, li, .dir-desc { text-wrap: pretty; }
 .nav-menu-label { display: block; padding: 10px 20px 4px; font-family: var(--label); font-size: 13px; letter-spacing: .04em; color: var(--ink-soft); }
 .nav-menu-label ~ .nav-menu-label { margin-top: 4px; border-top: 1px solid var(--rule); padding-top: 12px; }
 @media (max-width: 860px) { .nav-menu { left: 0; } }
+
+/* 只給螢幕閱讀器與搜尋引擎的標題 */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* 正式版：拿掉照片位置後，兩欄版面改成一欄 */
 .split:not(:has(> figure)) { grid-template-columns: minmax(0, 1fr); }
