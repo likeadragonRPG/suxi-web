@@ -1,3 +1,18 @@
+/* 字型 CSS 不擋首屏：HTML 只 preload。首屏畫完後才插入 stylesheet。
+   不用 HTML onload（CSP 不允許 inline handler）。font-display: swap 仍在 Google Fonts CSS 裡。 */
+(() => {
+  'use strict';
+  const apply = () => {
+    document.querySelectorAll('link[rel="preload"][as="style"][data-font]').forEach((preload) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = preload.href;
+      document.head.appendChild(link);
+    });
+  };
+  requestAnimationFrame(() => requestAnimationFrame(apply));
+})();
+
 /* 速喜科技 — 首頁首屏的點陣 S（純裝飾，內容不靠它）
    2026-11-27 unslop 修改：不再隨捲動變形、不再晃動。
    載入時從散開聚合成 S 一次（約 1.2 秒）後靜止；「減少動態」時直接畫好。
