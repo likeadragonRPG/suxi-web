@@ -1,0 +1,118 @@
+/* 速喜官網：捲動效果。手寫檔，build_site.py 不會覆蓋。
+   沒有 JS 時一切照原樣顯示；scroll.js 在 <html> 加上 .sx 才啟動捲動版面。 */
+
+/* ---------- 共用：深色結尾＋大字 ---------- */
+.closing .plate { background: var(--btn-bg); color: var(--btn-fg); overflow: hidden; }
+.closing .plate .arrow { stroke: currentColor; }
+.closing .plate .btn { background: var(--btn-fg); color: var(--btn-bg); }
+.closing .plate .btn:hover { background: #fff; }
+.closing .plate .mailnote { color: inherit; opacity: .7; }
+:root:not([data-v="b"]) .closing .plate .seal { color: #E08A72; }
+.closing .wm { grid-column: 1 / -1; margin: clamp(24px, 4vw, 48px) 0 calc(-1 * clamp(32px, 5vw, 72px)); line-height: .9; }
+.closing .wm span { display: inline-block; white-space: nowrap; font-weight: 600; letter-spacing: -.02em; color: rgba(251, 250, 248, .09); transform: translateY(10%); }
+
+/* ---------- 共用：往下捲才淡入 ---------- */
+.sx .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.sx .rv.in { opacity: 1; transform: none; }
+
+/* ---------- 首頁首屏：散落的痛點收攏成 S ---------- */
+.gather { grid-area: board; position: relative; min-height: 420px; overflow: clip; }
+.gather-pains { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.gather-pains li { position: absolute; left: 50%; top: 50%; white-space: nowrap; font-size: 15px; line-height: 1.6; padding: 4px 12px; border: 1px solid var(--rule); background: var(--plate); color: var(--ink-soft); opacity: 0; }
+.gather-s { position: absolute; left: 50%; top: 50%; width: min(80%, 300px); height: auto; transform: translate(-50%, -50%); overflow: visible; }
+.gather-read { position: absolute; right: 0; bottom: 0; margin: 0; font-family: var(--label); font-size: 13px; letter-spacing: .04em; color: var(--ink-soft); font-variant-numeric: tabular-nums; opacity: 0; }
+.sx [data-stage="hero"] { height: 300svh; padding: 0; }
+.sx [data-stage="hero"] > .wrap { position: sticky; top: 0; height: 100svh; align-content: center; }
+.sx [data-stage="hero"] .gather { align-self: stretch; }
+.sx [data-stage="hero"] .gather-read { opacity: 1; }
+
+/* ---------- KT 五步：路線自己畫出來（首頁） ---------- */
+.kt-track { position: relative; margin-top: clamp(20px, 3vw, 32px); }
+.sx .kt-track { height: 380svh; }
+.kt-route { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding-block: 24px; }
+.kt-route .rt { flex: none; position: relative; width: 100%; aspect-ratio: 1100 / 300; max-height: 56svh; }
+.kt-route svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kt-route .rt-v { display: none; }
+.kt-route .ghost path { fill: none; stroke: currentColor; stroke-opacity: .3; stroke-width: 2; stroke-dasharray: 3 7; }
+.kt-route .legs path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.kt-route .rider circle { fill: currentColor; }
+.kt-route .rider circle:first-child { opacity: .25; }
+.kt-route .st rect { fill: var(--btn-bg); stroke: currentColor; stroke-width: 2; transition: fill .4s cubic-bezier(.16, 1, .3, 1); }
+.kt-route .st text { fill: currentColor; font-family: var(--sans); font-weight: 600; font-size: 20px; }
+.kt-route .st .n { font-family: var(--label); font-weight: 400; font-size: 15px; opacity: .7; }
+.kt-route .st.on rect { fill: var(--btn-fg); }
+.kt-route .st.on text { fill: var(--btn-bg); }
+.kt-cap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: end; border-top: 1px solid currentColor; padding-top: 18px; min-height: 120px; }
+.kt-cap .big { font-family: var(--label); font-size: clamp(40px, 4.4vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
+.kt-cap .big small { font-size: 16px; opacity: .7; }
+.kt-cap b { display: block; font-size: 22px; }
+.kt-cap p { margin: 4px 0 0; font-size: 16px; opacity: .85; }
+.kt-cap .bars { display: flex; gap: 6px; }
+.kt-cap .bars i { width: 28px; height: 4px; background: currentColor; opacity: .25; }
+.kt-cap .bars i.on { opacity: 1; }
+
+/* ---------- 痛點頁：一張張停住，從「現在」翻到「可以做」 ---------- */
+.sx .ptrack { position: relative; }
+.sx .ppin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0 96px; }
+.sx .ppin .pains { display: grid; }
+.sx .ppin .pain { grid-area: 1 / 1; border-bottom: 0; visibility: hidden; }
+.sx .ppin .pain.cur { visibility: visible; }
+.sx .ppin .pain .do { clip-path: inset(0 0 100% 0); }
+.pmeter { display: flex; align-items: center; gap: 16px; margin-top: 20px; border-top: 1px solid var(--rule); padding-top: 16px; font-family: var(--label); font-size: 14px; letter-spacing: .04em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.pmeter .bars { display: flex; gap: 6px; margin-left: auto; }
+.pmeter .bars i { width: 24px; height: 4px; background: var(--rule); }
+.pmeter .bars i.on { background: var(--ink); }
+
+/* ---------- 服務頁：三條線接進 AI，長出日報 ---------- */
+.hub { margin: clamp(40px, 6vw, 72px) 0 0; }
+.sx .hub { height: 280svh; }
+.hub-pin { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.sx .hub-pin { position: sticky; top: 0; height: 100svh; }
+.hub svg { width: 100%; height: auto; max-height: 70svh; }
+.hub .hub-v { display: none; }
+.hub .ghost path { fill: none; stroke: var(--ink); stroke-opacity: .22; stroke-width: 2; stroke-dasharray: 3 7; }
+.hub .legs path { fill: none; stroke: var(--ink); stroke-width: 3; }
+.sx .hub .legs path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.hub .node rect { fill: var(--plate); stroke: var(--ink); stroke-width: 2; transition: fill .4s cubic-bezier(.16, 1, .3, 1); }
+.hub .node text { fill: var(--ink); font-family: var(--sans); font-weight: 600; font-size: 20px; transition: fill .4s cubic-bezier(.16, 1, .3, 1); }
+.hub .node .sm { font-weight: 400; font-size: 15px; fill: var(--ink-soft); }
+.hub .node.on rect { fill: var(--ink); }
+.hub .node.on text { fill: var(--bg); }
+.hub .node.on .sm { fill: #C9C2B6; }
+.hub-read { display: flex; align-items: center; gap: 12px; font-family: var(--label); font-size: 14px; letter-spacing: .04em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.hub-read b { color: var(--ink); font-weight: 600; }
+
+/* ---------- 關於頁：時間線跟著捲動畫出來 ---------- */
+.timeline { list-style: none; margin: 24px 0 0; padding: 0; position: relative; }
+.timeline::before, .timeline::after { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
+.timeline::after { background: var(--ink); transform-origin: top; transform: scaleY(var(--tl, 1)); }
+.timeline li { position: relative; padding: 0 0 28px 40px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 8px; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--ink); background: var(--ink); z-index: 1; transition: background .4s cubic-bezier(.16, 1, .3, 1); }
+.sx .timeline li:not(.on)::before { background: var(--wall); }
+.timeline .when { display: block; font-family: var(--label); font-size: 14px; letter-spacing: .04em; color: var(--ink-soft); line-height: 1.6; }
+.timeline b { display: block; font-size: clamp(20px, 2vw, 24px); line-height: 1.5; }
+.timeline p { margin: 4px 0 0; color: var(--ink-soft); }
+
+/* ---------- 手機 ---------- */
+@media (max-width: 860px) {
+  .gather { min-height: 0; height: 30svh; }
+  .gather-s { width: min(46vw, 190px); }
+  .gather-pains li { font-size: 13px; padding: 3px 8px; }
+  .gather-read { display: none; }
+  .sx [data-stage="hero"] > .wrap { align-content: start; padding-top: 24px; }
+  .kt-route .rt-h { display: none; }
+  .kt-route .rt-v { display: block; }
+  .kt-route .rt { aspect-ratio: 320 / 560; max-height: 60svh; }
+  .kt-cap { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; min-height: 0; }
+  .kt-cap .bars { display: none; }
+  .kt-cap b { font-size: 19px; }
+  .kt-cap p { font-size: 15px; line-height: 1.7; }
+  .sx .ppin { padding-bottom: 120px; }
+  .sx .ppin .pain h3 { font-size: clamp(26px, 7.4vw, 34px); }
+  .sx .ppin .pain-cols { gap: 12px; }
+  .sx .ppin .pain p { font-size: 16px; line-height: 1.75; }
+  .hub .hub-h { display: none; }
+  .hub .hub-v { display: block; max-height: 72svh; }
+  .hub .hub-v .node text { font-size: 17px; }
+}

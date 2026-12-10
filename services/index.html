@@ -32,7 +32,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/scroll.css">
 <script src="../assets/site.js" defer></script>
+<script src="../assets/scroll.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -198,6 +200,30 @@
         <li><h3>Excel 與共用資料夾</h3><p>沿用現有檔案，從共用資料夾讀取資料、彙整報表。</p></li>
         <li><h3>ERP、MES 資料庫</h3><p>從既有系統讀取訂單、工單和生產紀錄。</p></li>
       </ul>
+
+      <figure class="hub" data-stage="hub" aria-label="示意：機台通訊、Excel、ERP 與 MES 的資料接在一起，每天自動產生生產日報。">
+        <div class="hub-pin">
+          <svg class="hub-h" viewBox="0 0 1000 420" aria-hidden="true">
+            <g class="ghost"><path d="M300 80 C 400 80, 380 210, 450 210"/><path d="M300 210 H450"/><path d="M300 340 C 400 340, 380 210, 450 210"/><path d="M550 210 H700"/></g>
+            <g class="legs"><path pathLength="1" d="M300 80 C 400 80, 380 210, 450 210"/><path pathLength="1" d="M300 210 H450"/><path pathLength="1" d="M300 340 C 400 340, 380 210, 450 210"/><path pathLength="1" class="out" d="M550 210 H700"/></g>
+            <g class="node src"><rect x="40" y="48" width="260" height="64"/><text x="64" y="88">PLC 與機台通訊</text></g>
+            <g class="node src"><rect x="40" y="178" width="260" height="64"/><text x="64" y="218">Excel 與共用資料夾</text></g>
+            <g class="node src"><rect x="40" y="308" width="260" height="64"/><text x="64" y="348">ERP、MES 資料庫</text></g>
+            <g class="node mid"><rect x="450" y="170" width="100" height="80"/><text x="500" y="218" text-anchor="middle">AI</text></g>
+            <g class="node dst"><rect x="700" y="150" width="260" height="120"/><text x="724" y="200">生產日報</text><text class="sm" x="724" y="236">每天早上 7:30 自動產生</text></g>
+          </svg>
+          <svg class="hub-v" viewBox="0 0 360 560" aria-hidden="true">
+            <g class="ghost"><path d="M60 92 C 60 180, 180 160, 180 230"/><path d="M180 92 V230"/><path d="M300 92 C 300 180, 180 160, 180 230"/><path d="M180 310 V400"/></g>
+            <g class="legs"><path pathLength="1" d="M60 92 C 60 180, 180 160, 180 230"/><path pathLength="1" d="M180 92 V230"/><path pathLength="1" d="M300 92 C 300 180, 180 160, 180 230"/><path pathLength="1" class="out" d="M180 310 V400"/></g>
+            <g class="node src"><rect x="8" y="40" width="104" height="52"/><text x="60" y="72" text-anchor="middle">PLC 機台</text></g>
+            <g class="node src"><rect x="128" y="40" width="104" height="52"/><text x="180" y="72" text-anchor="middle">Excel</text></g>
+            <g class="node src"><rect x="248" y="40" width="104" height="52"/><text x="300" y="72" text-anchor="middle">ERP、MES</text></g>
+            <g class="node mid"><rect x="130" y="230" width="100" height="80"/><text x="180" y="278" text-anchor="middle">AI</text></g>
+            <g class="node dst"><rect x="40" y="400" width="280" height="110"/><text x="180" y="448" text-anchor="middle">生產日報</text><text class="sm" x="180" y="482" text-anchor="middle">每天早上 7:30 自動產生</text></g>
+          </svg>
+          <figcaption class="hub-read"><span class="stamp">示意</span>已接上 <b>0</b> / 3</figcaption>
+        </div>
+      </figure>
 
       <div class="head gap-top" style="margin-bottom:24px">
         <h2>接起來之後，報表長這樣<span class="seal">。</span></h2>
