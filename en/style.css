@@ -6,7 +6,7 @@
   --wall: #DCDAD5;        /* 導視牆 */
   --plate: #F6F5F2;       /* 導視牌 */
   --ink: #3A342D;         /* 褐墨，內文 */
-  --ink-soft: #6F6558;    /* 次要文字 */
+  --ink-soft: #675D50;    /* 次要文字；在牆面上約 4.6:1 */
   --rule: #BDB7AC;        /* 細線 */
   --shu: #A94632;         /* 褪朱，沿用 logo */
   --sans: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;

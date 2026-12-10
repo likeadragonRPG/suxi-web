@@ -1,7 +1,7 @@
 /* 速喜官網。預設 A 導視風；<html data-v="b"> 可切成 B 深色。
    版面：A 導視風（淺灰牆、導視牌、褐墨、朱色只在句號）／B 深色控制室（深底、米白字、冷綠）。兩版同一份內容，只換樣式。 */
 :root {
-  --bg: #FBFAF8; --wall: #DCDAD5; --plate: #F6F5F2; --ink: #3A342D; --ink-soft: #6F6558; --rule: #BDB7AC;
+  --bg: #FBFAF8; --wall: #DCDAD5; --plate: #F6F5F2; --ink: #3A342D; --ink-soft: #675D50; --rule: #BDB7AC;
   --seal: #A94632; --btn-bg: #3A342D; --btn-fg: #FBFAF8; --btn-hover: #231F1B;
   --dot-off: #E4E1DB; --dot-on: #3A342D; --dot-accent: #A94632; --board-bg: #F6F5F2; --board-frame: #3A342D;
   --logo-ink: #2E2B28; --logo-shu: #A94632;
