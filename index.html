@@ -38,17 +38,30 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://suxiai.org/#organization",
-  "name": "速喜科技股份有限公司",
-  "alternateName": ["SUXI AI", "速喜科技"],
-  "url": "https://suxiai.org/",
-  "logo": "https://suxiai.org/assets/icon-512.png",
-  "email": "suxi.ai@gmail.com",
-  "description": "速喜科技陪中小企業先定義問題，再接上合適的 AI。人到現場，接上現有的 LINE、Excel、表單和舊系統；協助部署本地 AI、打造保留人工檢查的 AI Agent 工作流，並培養企業內部的種子教官。",
-  "founder": {"@type": "Person", "name": "楊騎福", "alternateName": "Fred Yang", "jobTitle": "創辦人"},
-  "areaServed": {"@type": "Country", "name": "Taiwan"},
-  "knowsAbout": ["中小企業 AI 導入", "問題分析（KT-PA）", "舊系統與機台串接", "本地 AI 部署", "AI Agent 工作流", "人員教育訓練", "行政流程數位化"]
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://suxiai.org/#organization",
+      "name": "速喜科技股份有限公司",
+      "alternateName": ["SUXI AI", "速喜科技"],
+      "url": "https://suxiai.org/",
+      "logo": "https://suxiai.org/assets/icon-512.png",
+      "email": "suxi.ai@gmail.com",
+      "description": "速喜科技陪中小企業先定義問題，再接上合適的 AI。人到現場，接上現有的 LINE、Excel、表單和舊系統；協助部署本地 AI、打造保留人工檢查的 AI Agent 工作流，並培養企業內部的種子教官。",
+      "founder": {"@type": "Person", "name": "楊騎福", "alternateName": "Fred Yang", "jobTitle": "創辦人"},
+      "areaServed": {"@type": "Country", "name": "Taiwan"},
+      "knowsAbout": ["中小企業 AI 導入", "問題分析（KT-PA）", "舊系統與機台串接", "本地 AI 部署", "AI Agent 工作流", "人員教育訓練", "行政流程數位化"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://suxiai.org/#website",
+      "url": "https://suxiai.org/",
+      "name": "速喜科技 SUXI AI",
+      "alternateName": ["SUXI AI", "速喜科技"],
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {"@id": "https://suxiai.org/#organization"}
+    }
+  ]
 }
 </script>
 </head>
