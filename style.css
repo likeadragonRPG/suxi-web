@@ -190,6 +190,10 @@ p, li, .dir-desc { text-wrap: pretty; }
 .partner .skills { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
 .partner .skills li { padding-block: 10px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; }
 .partner .bio { color: var(--ink-soft); font-size: 17px; }
+.partner .works-label { font-size: 15px; color: var(--ink-soft); margin-bottom: 10px; }
+.partner .works ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.partner .works li { font-size: 15px; line-height: 1.5; padding: 8px 12px; border: 1px solid var(--rule); }
+@media (max-width: 520px) { .partner .works ul { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .partners { grid-template-columns: minmax(0, 1fr); } }
 
 /* 待確認標記 */
