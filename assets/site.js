@@ -126,13 +126,13 @@
       const picked = [...m.querySelectorAll('.me input:checked')].map(i => i.dataset.pain);
       $('.tally-text').textContent = picked.length ? `你勾了 ${picked.length} 項。` : '看到像你的，按「我也是」。';
       text = [`你好，我在官網「${ind}」頁勾了這些痛點：`, ...(picked.length ? picked.map(p => '・' + p) : ['（還沒勾）']), '', '我們是＿＿＿＿，大約＿＿人。', '想先聊的是：＿＿＿＿。'].join('\n');
-      $('.tally-mail').href = 'mailto:chiefu0810@gmail.com?subject=' + encodeURIComponent(`【官網】${ind}想聊聊`) + '&body=' + encodeURIComponent(text);
+      $('.tally-mail').href = 'mailto:contact@suxiai.org?subject=' + encodeURIComponent(`【官網】${ind}想聊聊`) + '&body=' + encodeURIComponent(text);
       $('.tally-msg').textContent = '';
     }
     m.addEventListener('change', update);
     $('.tally-copy').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText('收件人：chiefu0810@gmail.com\n\n' + text); $('.tally-msg').textContent = '已複製，貼到你的信箱寄給 chiefu0810@gmail.com。'; }
-      catch (e) { $('.tally-msg').textContent = '沒辦法自動複製，請手動寄到 chiefu0810@gmail.com。'; }
+      try { await navigator.clipboard.writeText('收件人：contact@suxiai.org\n\n' + text); $('.tally-msg').textContent = '已複製，貼到你的信箱寄給 contact@suxiai.org。'; }
+      catch (e) { $('.tally-msg').textContent = '沒辦法自動複製，請手動寄到 contact@suxiai.org。'; }
     });
     update();
   });
