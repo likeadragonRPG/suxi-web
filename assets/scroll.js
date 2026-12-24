@@ -150,9 +150,9 @@
 
   /* ---------- 痛點頁：一張張停住，從「現在」翻到「可以做」 ----------
      每張卡有自己的一段：前 15% 進場，20–60%「可以做」由左往右展開，最後 12% 離場 */
-  /* 畫面放不下一整張卡時（寬 ≤360 且高 <700，或高 <600）不固定，維持一般往下捲的列表。
+  /* 畫面放不下一整張卡時（寬 ≤360 且高 <720，或高 <640）不固定，維持一般往下捲的列表。
      載入時判斷一次；之後只在寬度改變（轉向、拉窄視窗）時再判斷，而且只會從固定變成列表 */
-  const tight = matchMedia('(max-height: 599px), (max-width: 360px) and (max-height: 699px)');
+  const tight = matchMedia('(max-height: 639px), (max-width: 360px) and (max-height: 719px)');
   const pins = [];
   $$('main[data-ind] .pains').forEach((ol) => {
     const items = $$(':scope > .pain', ol);
