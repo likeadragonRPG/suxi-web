@@ -148,6 +148,9 @@
 
   /* ---------- 痛點頁：一張張停住，從「現在」翻到「可以做」 ----------
      每張卡有自己的一段：前 15% 進場，20–60%「可以做」由左往右展開，最後 12% 離場 */
+  /* 底部勾選列的實際高度 → --tally-h，讓停住的卡片預留同樣的空間 */
+  const tally = document.querySelector('main[data-ind] .tally');
+  if (tally && 'ResizeObserver' in window) new ResizeObserver(() => root.style.setProperty('--tally-h', `${tally.offsetHeight}px`)).observe(tally);
   $$('main[data-ind] .pains').forEach((ol) => {
     const items = $$(':scope > .pain', ol);
     if (items.length < 2) return;
