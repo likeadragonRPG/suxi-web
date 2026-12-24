@@ -17,7 +17,8 @@
   const tick = () => { queued = false; subs.forEach((f) => f(force)); force = false; };
   const kick = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
   addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', () => { force = true; kick(); });
+  const onResize = () => { force = true; kick(); };
+  addEventListener('resize', onResize);
   /** 一段會停住的區塊：0＝區塊頂碰到畫面頂，1＝停住的內容要離開 */
   const drive = (section, render) => {
     let last = -1;
@@ -28,6 +29,7 @@
       if (!f && Math.abs(p - last) < 0.00005) return;
       last = p; render(p);
     });
+    return subs[subs.length - 1];
   };
   const svg = (tag, attrs, parent) => {
     const el = document.createElementNS(NS, tag);
@@ -148,14 +150,13 @@
 
   /* ---------- 痛點頁：一張張停住，從「現在」翻到「可以做」 ----------
      每張卡有自己的一段：前 15% 進場，20–60%「可以做」由左往右展開，最後 12% 離場 */
-  /* 底部勾選列的實際高度 → --tally-h，讓停住的卡片預留同樣的空間 */
-  const tally = document.querySelector('main[data-ind] .tally');
-  if (tally && 'ResizeObserver' in window) new ResizeObserver(() => root.style.setProperty('--tally-h', `${tally.offsetHeight}px`)).observe(tally);
-  /* 畫面放不下一整張卡時（寬 ≤360 且高 <700，或高 <600）不固定，維持一般往下捲的列表；只在載入時判斷一次 */
-  const roomy = !matchMedia('(max-height: 599px), (max-width: 360px) and (max-height: 699px)').matches;
+  /* 畫面放不下一整張卡時（寬 ≤360 且高 <700，或高 <600）不固定，維持一般往下捲的列表。
+     載入時判斷一次；之後只在寬度改變（轉向、拉窄視窗）時再判斷，而且只會從固定變成列表 */
+  const tight = matchMedia('(max-height: 599px), (max-width: 360px) and (max-height: 699px)');
+  const pins = [];
   $$('main[data-ind] .pains').forEach((ol) => {
     const items = $$(':scope > .pain', ol);
-    if (items.length < 2 || !roomy) return;
+    if (items.length < 2 || tight.matches) return;
     const PER = 85;
     const track = document.createElement('div');
     track.className = 'ptrack';
@@ -172,7 +173,7 @@
     pin.appendChild(meter);
     const bars = $$('.bars i', meter);
     const parts = items.map((li) => ({ li, now: li.querySelector('.now'), d: li.querySelector('.do') }));
-    drive(track, (p) => {
+    pins.push({ ol, track, parts, sub: drive(track, (p) => {
       const u = range(p, 0.02, 0.96) * items.length;
       const idx = clamp(Math.floor(u), 0, items.length - 1);
       parts.forEach(({ li, now, d }, i) => {
@@ -190,8 +191,40 @@
         now.style.opacity = String(1 - 0.45 * r);
       });
       bars.forEach((x, i) => x.classList.toggle('on', i <= idx));
-    });
+    }) });
   });
+  if (pins.length) {
+    /* 底部勾選列的實際高度 → --tally-h，讓停住的卡片預留同樣的空間 */
+    const tally = document.querySelector('main[data-ind] .tally');
+    const ro = tally && 'ResizeObserver' in window ? new ResizeObserver(() => root.style.setProperty('--tally-h', `${tally.offsetHeight}px`)) : null;
+    if (ro) ro.observe(tally);
+    let lastW = innerWidth;
+    const unpin = () => {
+      if (innerWidth === lastW) return;
+      lastW = innerWidth;
+      if (!tight.matches) return;
+      removeEventListener('resize', unpin);
+      /* 記下正在看的卡（或畫面中間的元素），解除後捲回同一處 */
+      const seen = pins.find(({ track }) => { const r = track.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+      const card = seen && (seen.track.querySelector('.pain.cur') || seen.parts[0].li);
+      const anchor = card || document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+      const before = anchor && anchor.getBoundingClientRect().top;
+      pins.forEach(({ ol, track, parts, sub }) => {
+        subs.splice(subs.indexOf(sub), 1);
+        track.before(ol);
+        track.remove();
+        /* 先讀一次 style 讓瀏覽器同步，再移除；不然 Chrome 會留下空的 style="" */
+        parts.forEach(({ li, now, d }) => { li.classList.remove('cur'); [li, now, d].forEach((el) => { el.getAttribute('style'); el.removeAttribute('style'); }); });
+      });
+      if (ro) ro.disconnect();
+      root.style.removeProperty('--tally-h');
+      if (!root.getAttribute('style')) root.removeAttribute('style');
+      if (!subs.length) { removeEventListener('scroll', kick); removeEventListener('resize', onResize); }
+      if (card) card.scrollIntoView({ block: 'start', behavior: 'instant' });
+      else if (anchor) scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+    };
+    addEventListener('resize', unpin);
+  }
 
   /* ---------- 服務頁：三條線接進 AI，長出日報 ----------
      0.06–0.50  三條線依序接進中間，來源方塊依序亮
