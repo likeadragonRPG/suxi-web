@@ -53,7 +53,7 @@
 
 /* ---------- 痛點頁：一張張停住，從「現在」翻到「可以做」 ---------- */
 .sx .ptrack { position: relative; }
-.sx .ppin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0 96px; }
+.sx .ppin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0 max(96px, calc(var(--tally-h, 0px) + 8px)); }
 .sx .ppin .pains { display: grid; }
 .sx .ppin .pain { grid-area: 1 / 1; border-bottom: 0; visibility: hidden; }
 .sx .ppin .pain.cur { visibility: visible; }
@@ -108,7 +108,7 @@
   .kt-cap .bars { display: none; }
   .kt-cap b { font-size: 19px; }
   .kt-cap p { font-size: 15px; line-height: 1.7; }
-  .sx .ppin { padding-bottom: 120px; }
+  .sx .ppin { padding-bottom: max(120px, calc(var(--tally-h, 0px) + 8px)); }
   .sx .ppin .pain h3 { font-size: clamp(26px, 7.4vw, 34px); }
   .sx .ppin .pain-cols { gap: 12px; }
   .sx .ppin .pain p { font-size: 16px; line-height: 1.75; }

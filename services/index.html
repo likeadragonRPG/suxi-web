@@ -194,7 +194,7 @@
       <div class="head">
         <h2>接得上哪些東西<span class="seal">。</span></h2>
         <p class="en">What we connect to</p>
-        <p class="intro">從你手邊的設備和系統開始。以下三類可串接。其他系統會先評估，再告訴你能不能接。</p>
+        <p class="intro">從你手邊的設備和系統開始。以下三類可串接。其他系統會先評估，再告訴你能不能接。接系統時以唯讀權限為原則，只讀需要的資料。要寫入時，先跟你確認範圍。</p>
       </div>
       <ul class="systems">
         <li><h3>PLC 與機台通訊</h3><p>讀取機台的運轉狀態、產量和異常訊號。</p></li>
@@ -255,7 +255,7 @@
           <div><h2>部署本地 AI<span class="seal">。</span></h2><p class="en">Local AI</p></div>
         </div>
         <p>把 AI 工具裝在廠內的電腦或伺服器，讓敏感資料留在廠內處理。</p>
-        <p>我們會先看你要做什麼、資料有多少、現有設備夠不夠用，再說明哪些工作能在廠內完成。</p>
+        <p>我們會先看你要做什麼、資料有多少、現有設備夠不夠用，再說明哪些工作能在廠內完成。系統可以只在內網運作。若要連外更新模型，先寫明更新路徑，不讓文件跟著送出去。</p>
       </div>
     </div>
   </section>
@@ -268,8 +268,29 @@
           <div><h2>打造 AI Agent 工作流<span class="seal">。</span></h2><p class="en">AI agent workflows</p></div>
         </div>
         <p>先和你盤點每天重複做的事，再把 Agent 接進現有流程。它可以查資料、彙整異常紀錄、擬報表。</p>
-        <p>每條流程都保留人工檢查，重要判斷由現場人員確認。</p>
+        <p>每條流程都保留人工檢查。對外發送、涉及金額或刪除資料的步驟，一律等人確認後才執行，每次執行都留紀錄。</p>
       </div>
+    </div>
+  </section>
+
+  <section class="sect" id="data-protection">
+    <div class="wrap">
+      <div class="head">
+        <h2>資料怎麼保護<span class="seal">。</span></h2>
+        <p class="en">How we protect your data</p>
+        <p class="intro">導入 AI，最怕資料外流。我們的預設做法很簡單：能留在你公司的資料，就留在你公司。</p>
+      </div>
+      <ul class="rows list">
+        <li><span class="no">01</span><span><b>資料留在你公司</b>能在公司內處理的資料，預設在你公司的電腦或伺服器上處理，不送到公開的雲端 AI。哪些工作做得到，先評估再告訴你。</span></li>
+        <li><span class="no">02</span><span><b>用雲端前，先問過你</b>若某項工作一定要用雲端 AI，事前說明會送出哪些資料、送到哪個服務，你同意才做，並選用不拿輸入資料訓練模型的方案。</span></li>
+        <li><span class="no">03</span><span><b>只拿需要的資料</b>先定義問題，再決定要看哪些資料。用不到的欄位不碰。個人資料、病歷等敏感資料，預設不放進 AI 系統。</span></li>
+        <li><span class="no">04</span><span><b>誰能看什麼，分清楚</b>依職務和部門設定權限，不是登入就能看到全部資料。重要操作留下紀錄：誰、什麼時候、查了什麼。紀錄保存多久，和你一起訂。</span></li>
+        <li><span class="no">05</span><span><b>AI 擬稿，人來把關</b>對外回覆、涉及金額或刪除資料的步驟，都等人確認後才執行。AI 的回答附上來源；文件裡找不到，就回答找不到，不自己編。</span></li>
+        <li><span class="no">06</span><span><b>交接時，權限一起交還</b>交付時，系統帳號、管理權限和文件都交給你公司的人；我們施工用的遠端存取會移除，或依你決定保留。結案後，我們手上的你的資料，依你指示返還或刪除。</span></li>
+        <li><span class="no">07</span><span><b>進現場的人守密</b>速喜和參與專案的合作夥伴都受保密約定約束，可以在進場前先簽保密協議（NDA）。你的公司名稱、製程和數據，未經你書面同意，不對外公開。</span></li>
+        <li><span class="no">08</span><span><b>有狀況，先通知你</b>若發現你的資料可能外洩，我們在知悉後 24 小時內通知你，並配合調查處理。</span></li>
+      </ul>
+      <p class="note">有疑問，<a href="mailto:contact@suxiai.org">寫信問我們</a>，我們逐點說明怎麼做。</p>
     </div>
   </section>
 
