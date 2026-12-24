@@ -151,9 +151,11 @@
   /* 底部勾選列的實際高度 → --tally-h，讓停住的卡片預留同樣的空間 */
   const tally = document.querySelector('main[data-ind] .tally');
   if (tally && 'ResizeObserver' in window) new ResizeObserver(() => root.style.setProperty('--tally-h', `${tally.offsetHeight}px`)).observe(tally);
+  /* 畫面放不下一整張卡時（寬 ≤360 且高 <700，或高 <600）不固定，維持一般往下捲的列表；只在載入時判斷一次 */
+  const roomy = !matchMedia('(max-height: 599px), (max-width: 360px) and (max-height: 699px)').matches;
   $$('main[data-ind] .pains').forEach((ol) => {
     const items = $$(':scope > .pain', ol);
-    if (items.length < 2) return;
+    if (items.length < 2 || !roomy) return;
     const PER = 85;
     const track = document.createElement('div');
     track.className = 'ptrack';
